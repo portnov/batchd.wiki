@@ -1,3 +1,31 @@
+Jobs
+----
+
+The job record defines the following:
+
+* Job type (see below)
+* Queue (see below)
+* Sequential number. This is integer number defining the position of job in queue. Jobs with less number are executed first. These numbers are assigned automatically when you put jobs to the queue.
+* Job author user name.
+* Job creation time.
+* Job start time. By default this is null, which means that the job can be executed at any moment. If this is not null, then this job can not be executed until specified time comes. So, for example, you can say "execute this job today at evening".
+* Job status. Following statuses exist:
+  * New. This is status of job which is just created and waiting for polling process to peek it up. Jobs whose start time has not come yet also have this status.
+  * Waiting. Job was picked up by polling process (dispatcher), but is waiting for free worker thread.
+  * Processing. Job being processed by worker.
+  * Done. Job executed successfully.
+  * Failed. Job execution failed.
+  * Postponed. This status can be set for new or waiting job manually, if you want to postpone execution for some time. Then you can change status to New again.
+* Failed execution try count. 0 means job was not executed yet, or was executed successfully at the first try.
+* Host name. If not defined, host name will be taken from queue settings. If not defined there, the job will be executed at localhost.
+
+Related to the job is a list of execution results. Each item stores:
+
+* Job execution finish time.
+* Exit code.
+* Process stdout text.
+* Process stderr text.
+
 Job types
 ---------
 The job type describes how to execute jobs of specific kind:
