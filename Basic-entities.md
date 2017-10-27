@@ -18,6 +18,7 @@ The job record defines the following:
   * Postponed. This status can be set for new or waiting job manually, if you want to postpone execution for some time. Then you can change status to New again.
 * Failed execution try count. 0 means job was not executed yet, or was executed successfully at the first try.
 * Host name. If not defined, host name will be taken from queue settings. If not defined there, the job will be executed at localhost.
+* List of parameters. Each parameter has name and value.
 
 Related to the job is a list of execution results. Each item stores:
 
@@ -25,6 +26,17 @@ Related to the job is a list of execution results. Each item stores:
 * Exit code.
 * Process stdout text.
 * Process stderr text.
+
+Queues
+------
+
+Jobs queue defines:
+
+* Name (string identifier).
+* Title.
+* Enabled flag. You can change this flag manually to (temporary) prevent jobs in the queue to be processed.
+* Schedule name (see below).
+* Host name. Host on which jobs in this queue should be executed. Specification in the job has priority over specification in the queue. If not defined, job will be executed at localhost.
 
 Job types
 ---------
