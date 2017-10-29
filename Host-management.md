@@ -15,7 +15,7 @@ Example config for AWS EC2 controller (for example, `~/.config/batchd/controller
     driver: awsec2 # indicate that this is AWS EC2 config
     enable_start_stop: true # Set to false if you do not want to automatically start and stop these instances
     credentials:
-      path: /home/portnov/.aws/credentials
+      path: /home/user/.aws/credentials
       profile: batchd
       # Or you can directly specify keys:
       #access_key: access_key = AXXXXXXXXXXX
