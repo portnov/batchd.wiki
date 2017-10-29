@@ -46,7 +46,7 @@ Example config (`~/.config/batchd/controllers/aws1.yaml`):
     host_name: xxx.ec2.amazonaws.com
     controller: amazon # This says that batchd should look into amazon.yaml
     controller_id: i-XXXXXXXXXXXXXXX # This is an ID by which this host is known to the controller;
-    for example, Amazon's instance ID`
+                                     # for example, Amazon's instance ID
     port: 22
     user_name: ubuntu
     public_key: /home/user/.ssh/key.pub
