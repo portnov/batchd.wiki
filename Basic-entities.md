@@ -54,7 +54,7 @@ Host configuration file specifies the following:
 * `username`: SSH user name
 * `port`: SSH port. By default 22.
 * `max_jobs`: maximum number of jobs that this host can execute in parallel. If not defined, it means no restriction. This can be overruled in job type settings.
-* `controller`: name of host controller which controls this host. This should be a name of config file under `~/.config/batchd/controllers/` directory, without extension. If not defined, it is assumed that the host is not to be controlled by batchd (no automatic start and stop).
+* `controller`: name of host controller which controls this host. This should be a name of config file under `~/.config/batchd/controllers/` directory, without extension. If not defined, it is assumed that the host is not to be controlled by batchd (no automatic start and stop). Please refer to [Host management] page for description of controllers configuration.
 * `startup_time`: time, in seconds, which is required for host startup procedures to finish. After host is started, usually it takes some time to start all required daemons and so on. Default value is 5 seconds.
 * `shutdown_timeout`: Only shut this host down if it is not used for specified period of time (in seconds). This is used to do not shutdown and start hosts too frequently. Default value is 5 minutes.
 * `input_directory`: Directory (on the host) for input files. Default value is `"."`.
