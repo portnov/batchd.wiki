@@ -38,6 +38,28 @@ Jobs queue defines:
 * Schedule name (see below).
 * Host name. Host on which jobs in this queue should be executed. Specification in the job has priority over specification in the queue. If not defined, job will be executed at localhost.
 
+Hosts
+-----
+
+Hosts are described by configuration files under `~/.config/batchd/hosts/name.yaml` or `/etc/batchd/hosts/name.yaml`.
+
+Host configuration file specifies the following:
+
+* `name`: Name of the host (a string identifier within batchd)
+* `hostname`: Network hostname (by which the host is accessible through SSH). Note that AWS EC2 host controller will automatically detect actual public DNS name of started EC2 instance when it is possible.
+* `controller_id`: ID by which the host is known to the host controller. For example, AWS EC2 instance ID, or docker container ID.
+* `public_key`: path to the public SSH key. By default, `~/.ssh/id_rsa.pub` is used.
+* `private_key`: path to the private SSH key. By default, `~/.ssh/id_rsa` is used.
+* `passphrase`: Passphrase for private SSH key. By default empty passphrase is used.
+* `username`: SSH user name
+* `port`: SSH port. By default 22.
+* `max_jobs`: maximum number of jobs that this host can execute in parallel. If not defined, it means no restriction. This can be overruled in job type settings.
+* `controller`: name of host controller which controls this host. This should be a name of config file under `~/.config/batchd/controllers/` directory, without extension. If not defined, it is assumed that the host is not to be controlled by batchd (no automatic start and stop).
+* `startup_time`: time, in seconds, which is required for host startup procedures to finish. After host is started, usually it takes some time to start all required daemons and so on. Default value is 5 seconds.
+* `shutdown_timeout`: Only shut this host down if it is not used for specified period of time (in seconds). This is used to do not shutdown and start hosts too frequently. Default value is 5 minutes.
+* `input_directory`: Directory (on the host) for input files. Default value is `"."`.
+* `output_directory`: Directory (on the host) for output files. Default value is `"."`.
+
 Job types
 ---------
 The job type describes how to execute jobs of specific kind:
