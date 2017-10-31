@@ -4,6 +4,9 @@ batchd supports simple host management for several kinds of virtual hosts:
 * Docker containers;
 * AWS EC2 instances.
 
+batchd can automatically start such hosts when there are jobs to be executed on
+them, and automatically stop hosts when there is no need for them. 
+
 Hosts are controlled by special optional components, that are separated into different cabal packages: `batchd-libvirt`, `batchd-docker`, `batchd-amazonka`.
 
 If the host is a virtual machine of supported type, and you want batchd to manage it, you need to:
