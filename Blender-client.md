@@ -9,6 +9,6 @@ It is required that this job type has one InputFile parameter named "input" and 
 
 ![Addon preferences](https://user-images.githubusercontent.com/284644/32412874-79103510-c226-11e7-9002-321740bbfab6.png)
 
-Go to T panel in Properties panel -> Render -> Submit to batchd. Output file path will be taken from rendering settings.
+Go to Properties panel -> Render -> Submit to batchd. Output file path will be taken from rendering settings.
 
 ![Addon panel](https://user-images.githubusercontent.com/284644/32412876-80e8cea0-c226-11e7-80dd-e769ba37921b.png)
