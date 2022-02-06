@@ -43,7 +43,7 @@ You can have several controller configs for each type, for example if you want t
 
 2. Specify controller name in host config file.
 
-Example config (`~/.config/batchd/controllers/aws1.yaml`):
+Example config (`~/.config/batchd/hosts/aws1.yaml`):
 
     name: aws1
     host_name: xxx.ec2.amazonaws.com
